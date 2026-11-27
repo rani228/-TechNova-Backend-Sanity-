@@ -1,18 +1,27 @@
 
-import blogPage  from "./blog";
-import { contactPage } from "./contactPage";
-import { contactMessage } from "./contactMessage";
+import blogsPage  from "./blogs";
+import contactPage from "./contactPage";
+import blogsDetail from "./blogsDetail";
 import homePage from './homePage';
 import servicePage from './servicePage';
 import aboutPage from './aboutPage';
-import careerPage from "./careerPage"
+import careersPage from "./careersPage";
+import contactMessage from "./contactMessage"; 
+import job from "./job";
+ import jobAppy from "./jobApply";
 export const schemaTypes = [
 
     homePage,
+         aboutPage,
      servicePage,
-     aboutPage,
-     blogPage,
-     careerPage,
+
+     blogsPage,
+     careersPage,
   contactPage,
   contactMessage,
+  blogsDetail,
+job,
+jobAppy
+ 
+
 ];

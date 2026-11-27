@@ -1,51 +1,97 @@
-import { defineField, defineType } from 'sanity'
+// schemas/servicesPage.js
 
-export default defineType({
-    name: 'servicesPage',
-    title: 'Services Page',
-    type: 'document',
-    fields: [
-        defineField({
-            name: 'heading',
-            title: 'Heading',
-            type: 'string',
-            initialValue: 'Our Services',
-        }),
-        defineField({
-            name: 'subHeading',
-            title: 'Sub Heading',
-            type: 'text',
-            initialValue: 'We provide the best technology services.',
-        }),
-        defineField({
-            name: 'services',
-            title: 'Services List',
-            type: 'array',
-            of: [
-                {
-                    type: 'object',
-                    fields: [
-                        { name: 'title', title: 'Title', type: 'string' },
-                        { name: 'description', title: 'Description', type: 'text' },
-                        {
-                            name: 'icon',
-                            title: 'Icon',
-                            type: 'string',
-                            options: {
-                                list: [
-                                    { title: 'Web - Code', value: 'code' },
-                                    { title: 'App - Mobile', value: 'mobile' },
-                                    { title: 'Software - Database', value: 'database' },
-                                    { title: 'AI - Robot', value: 'robot' },
-                                ],
-                            },
-                        },
-                    ],
-                    preview: {
-                        select: { title: 'title', subtitle: 'description' },
-                    },
-                },
-            ],
-        }),
-    ],
-})
+import { defineField, defineType, type Rule } from 'sanity'
+
+export default {
+  name: 'servicesPage',
+  title: 'Services Page',
+  type: 'document',
+  fields: [
+    {
+      name: 'title',
+      title: 'Page Title',
+      type: 'string',
+      initialValue: 'Services Page',
+    },
+    {
+      name: 'topBanner',
+      title: 'Top Banner',
+      type: 'object',
+      fields: [
+        {
+          name: 'image',
+          title: 'Banner Image',
+          type: 'image',
+          options: { hotspot: true },
+        },
+        {
+          name: 'description',
+          title: 'Banner Description',
+          type: 'text',
+          rows: 3,
+        },
+      ],
+    },
+    {
+      name: 'services',
+      title: 'Services List (8)',
+      type: 'array',
+      of: [
+        {
+          type: 'object',
+          name: 'serviceItem',
+          title: 'Service',
+          fields: [
+            {
+              name: 'title',
+              title: 'Service Title',
+              type: 'string',
+              validation: (Rule: Rule) => Rule.required(),
+            },
+            {
+              name: 'category',
+              title: 'Category',
+              type: 'string',
+              description: 'Ex: TECHNOLOGY, WEB, MOBILE, AI, SEO, DESIGN, HOSTING, CLOUD & AI, E-COMMERCE',
+            },
+            {
+              name: 'description',
+              title: 'Card Description - Chota',
+              type: 'text',
+              rows: 3,
+              description: 'Card var disnar - 1-2 line',
+            },
+            // ===== NAVIN FORM - ATA CHA POPUP SATHI =====
+            {
+              name: 'details',
+              title: 'Popup Details - Motha Description',
+              type: 'text',
+              rows: 5,
+              description: 'Card click kelyavar popup madhe disnar - full details',
+            },
+            {
+              name: 'features',
+              title: 'Popup Features - 4 Points',
+              type: 'array',
+              description: 'Popup madhe 4 box disnar - Ex: Expert Team, Quality Assured...',
+              of: [{ type: 'string' }],
+              validation: (Rule: Rule) => Rule.max(4),
+            },
+            {
+              name: 'image',
+              title: 'Service Image',
+              type: 'image',
+              options: { hotspot: true },
+            },
+          ],
+          preview: {
+            select: { title: 'title', subtitle: 'category', media: 'image' },
+          },
+        },
+      ],
+    },
+  ],
+  preview: {
+    select: { title: 'title' },
+  },
+}
